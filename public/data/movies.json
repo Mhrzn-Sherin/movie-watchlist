@@ -1,0 +1,17 @@
+[
+  { "id": 1, "title": "Your Name", "year": 2016, "genre": "Animation", "director": "Makoto Shinkai", "runtime": 106, "rating": 8.4, "status": "watched" },
+  { "id": 2, "title": "Inception", "year": 2010, "genre": "Sci-Fi", "director": "Christopher Nolan", "runtime": 148, "rating": 8.8, "status": "watched", "notes": "Great ending." },
+  { "id": 3, "title": "3 Idiots", "year": 2009, "genre": "Comedy", "director": "Rajkumar Hirani", "runtime": 170, "rating": 8.4, "status": "watched" },
+  { "id": 4, "title": "The Truman Show", "year": 1998, "genre": "Drama", "director": "Peter Weir", "runtime": 103, "rating": 8.2, "status": "watchlist" },
+  { "id": 5, "title": "The Matrix", "year": 1999, "genre": "Sci-Fi", "director": "Lana and Lilly Wachowski", "runtime": 136, "rating": 8.7, "status": "watchlist" },
+  { "id": 6, "title": "Spirited Away", "year": 2001, "genre": "Animation", "director": "Hayao Miyazaki", "runtime": 125, "rating": 8.6, "status": "watched" },
+  { "id": 7, "title": "The Dark Knight", "year": 2008, "genre": "Action", "director": "Christopher Nolan", "runtime": 152, "rating": 9.0, "status": "watched" },
+  { "id": 8, "title": "The Shining", "year": 1980, "genre": "Horror", "director": "Stanley Kubrick", "runtime": 146, "rating": 8.4, "status": "watched" },
+  { "id": 9, "title": "Coco", "year": 2017, "genre": "Animation", "director": "Lee Unkrich", "runtime": 105, "rating": 8.4, "status": "watched" },
+  { "id": 10, "title": "The Exorcist", "year": 1973, "genre": "Horror", "director": "William Friedkin", "runtime": 122, "rating": 8.1, "status": "watchlist" },
+  { "id": 11, "title": "Taxi Driver", "year": 1976, "genre": "Crime", "director": "Martin Scorsese", "runtime": 114, "rating": 8.2, "status": "watchlist" },
+  { "id": 12, "title": "Parasite", "year": 2019, "genre": "Thriller", "director": "Bong Joon-ho", "runtime": 132, "rating": 8.5, "status": "watched" },
+  { "id": 13, "title": "Interstellar", "year": 2014, "genre": "Sci-Fi", "director": "Christopher Nolan", "runtime": 169, "rating": 8.7, "status": "watchlist" },
+  { "id": 14, "title": "The Godfather", "year": 1972, "genre": "Crime", "director": "Francis Ford Coppola", "runtime": 175, "rating": 9.2, "status": "watchlist" },
+  { "id": 15, "title": "Whiplash", "year": 2014, "genre": "Drama", "director": "Damien Chazelle", "runtime": 106, "rating": 8.5, "status": "watchlist" }
+]
