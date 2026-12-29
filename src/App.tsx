@@ -1,30 +1,30 @@
 import { useEffect } from 'react'
+import { Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import HomePage from './pages/HomePage'
+import MoviesPage from './pages/MoviesPage'
+import MovieDetailPage from './pages/MovieDetailPage'
+import LoginPage from './pages/LoginPage'
+import NotFoundPage from './pages/NotFoundPage'
 import { useMovieStore } from './store/movieStore'
 
 function App() {
-  const movies = useMovieStore((state) => state.movies)
-  const status = useMovieStore((state) => state.status)
-  const error = useMovieStore((state) => state.error)
   const fetchMovies = useMovieStore((state) => state.fetchMovies)
 
   useEffect(() => {
     void fetchMovies()
   }, [fetchMovies])
 
-  if (status === 'loading') return <p>Loading movies...</p>
-  if (status === 'error') return <p>Error: {error}</p>
-
   return (
-    <main>
-      <h1>Movie Watchlist</h1>
-      <ul>
-        {movies.map((movie) => (
-          <li key={movie.id}>
-            {movie.title} ({movie.year}) - {movie.status}
-          </li>
-        ))}
-      </ul>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/movies" element={<MoviesPage />} />
+        <Route path="/movies/:id" element={<MovieDetailPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }
 
