@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useMemo, useState } from 'react'
 import EmptyState from '../components/EmptyState'
 import ErrorMessage from '../components/ErrorMessage'
@@ -64,6 +65,10 @@ function MoviesPage() {
   return (
     <section>
       <h1>Movies</h1>
+
+      <p>
+  <Link to="/movies/new">Add a movie</Link>
+</p>
 
       <form className="filters" onSubmit={(e) => e.preventDefault()}>
         <div>
