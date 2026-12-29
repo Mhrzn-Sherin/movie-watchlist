@@ -8,6 +8,7 @@ import LoginPage from './pages/LoginPage'
 import NotFoundPage from './pages/NotFoundPage'
 import { useMovieStore } from './store/movieStore'
 import AddMoviePage from './pages/AddMoviePage'
+import EditMoviePage from './pages/EditMoviePage'
 
 function App() {
   const fetchMovies = useMovieStore((state) => state.fetchMovies)
@@ -23,6 +24,7 @@ function App() {
         <Route path="/movies" element={<MoviesPage />} />
         <Route path="/movies/new" element={<AddMoviePage />} />
         <Route path="/movies/:id" element={<MovieDetailPage />} />
+        <Route path="/movies/:id/edit" element={<EditMoviePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

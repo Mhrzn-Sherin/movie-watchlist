@@ -1,4 +1,4 @@
-import type { MovieInput, MovieStatus } from '../types/movie'
+import type { Movie, MovieInput, MovieStatus } from '../types/movie'
 
 export interface MovieFormValues {
   title: string
@@ -86,5 +86,18 @@ export function toMovieInput(values: MovieFormValues): MovieInput {
     rating: Number(values.rating),
     status: values.status,
     ...(notes ? { notes } : {}),
+  }
+}
+
+export function movieToFormValues(movie: Movie): MovieFormValues {
+  return {
+    title: movie.title,
+    year: String(movie.year),
+    genre: movie.genre,
+    director: movie.director,
+    runtime: String(movie.runtime),
+    rating: String(movie.rating),
+    status: movie.status,
+    notes: movie.notes ?? '',
   }
 }

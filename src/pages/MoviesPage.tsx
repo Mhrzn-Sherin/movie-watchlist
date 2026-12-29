@@ -70,6 +70,10 @@ function MoviesPage() {
   <Link to="/movies/new">Add a movie</Link>
 </p>
 
+<p className="notice">
+  Note: changes are kept in memory only and reset when you refresh the page.
+</p>
+
       <form className="filters" onSubmit={(e) => e.preventDefault()}>
         <div>
           <label htmlFor="search">Search by title</label>
