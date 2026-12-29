@@ -6,6 +6,7 @@ import LoadingSpinner from '../components/LoadingSpinner'
 import MovieCard from '../components/MovieCard'
 import { useMovieStore } from '../store/movieStore'
 import type { MovieStatus } from '../types/movie'
+import { useAuthStore } from '../store/authStore'
 
 type StatusFilter = 'all' | MovieStatus
 
@@ -14,6 +15,7 @@ function MoviesPage() {
   const status = useMovieStore((state) => state.status)
   const error = useMovieStore((state) => state.error)
   const fetchMovies = useMovieStore((state) => state.fetchMovies)
+  const isAuthenticated = useAuthStore((state) => state.session !== null)
 
   const [search, setSearch] = useState('')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
@@ -66,9 +68,11 @@ function MoviesPage() {
     <section>
       <h1>Movies</h1>
 
-      <p>
-  <Link to="/movies/new">Add a movie</Link>
-</p>
+     {isAuthenticated && (
+  <p>
+    <Link to="/movies/new">Add a movie</Link>
+  </p>
+)}
 
 <p className="notice">
   Note: changes are kept in memory only and reset when you refresh the page.

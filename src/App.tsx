@@ -1,14 +1,15 @@
 import { useEffect } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
-import HomePage from './pages/HomePage'
-import MoviesPage from './pages/MoviesPage'
-import MovieDetailPage from './pages/MovieDetailPage'
-import LoginPage from './pages/LoginPage'
-import NotFoundPage from './pages/NotFoundPage'
-import { useMovieStore } from './store/movieStore'
+import ProtectedRoute from './components/ProtectedRoute'
 import AddMoviePage from './pages/AddMoviePage'
 import EditMoviePage from './pages/EditMoviePage'
+import HomePage from './pages/HomePage'
+import LoginPage from './pages/LoginPage'
+import MovieDetailPage from './pages/MovieDetailPage'
+import MoviesPage from './pages/MoviesPage'
+import NotFoundPage from './pages/NotFoundPage'
+import { useMovieStore } from './store/movieStore'
 
 function App() {
   const fetchMovies = useMovieStore((state) => state.fetchMovies)
@@ -22,10 +23,12 @@ function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/movies" element={<MoviesPage />} />
-        <Route path="/movies/new" element={<AddMoviePage />} />
         <Route path="/movies/:id" element={<MovieDetailPage />} />
-        <Route path="/movies/:id/edit" element={<EditMoviePage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/movies/new" element={<AddMoviePage />} />
+          <Route path="/movies/:id/edit" element={<EditMoviePage />} />
+        </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
