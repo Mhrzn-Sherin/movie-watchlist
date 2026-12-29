@@ -354,3 +354,26 @@ dialog::backdrop {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* Skip link: hidden until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.5rem;
+  z-index: 100;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+main:focus {
+  outline: none;
+}

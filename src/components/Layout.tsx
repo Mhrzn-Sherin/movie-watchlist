@@ -4,6 +4,10 @@ import { useAuthStore } from '../store/authStore'
 import Button from './Button'
 import ConfirmDialog from './ConfirmDialog'
 
+function skipToContent() {
+  document.getElementById('main-content')?.focus()
+}
+
 function Layout() {
   const navigate = useNavigate()
   const session = useAuthStore((state) => state.session)
@@ -18,6 +22,9 @@ function Layout() {
 
   return (
     <>
+      <button type="button" className="skip-link" onClick={skipToContent}>
+        Skip to main content
+      </button>
       <header>
         <nav aria-label="Main navigation">
           <NavLink to="/">Home</NavLink>
@@ -34,7 +41,7 @@ function Layout() {
           )}
         </nav>
       </header>
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Outlet />
       </main>
       <footer>
